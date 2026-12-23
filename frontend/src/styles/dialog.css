@@ -1,0 +1,25 @@
+/* Shared modal dialog (ui/kit/dialog.ts) */
+.ma-dlg{ width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line);
+  border-radius: var(--radius-lg); background: var(--panel); color: var(--fg); box-shadow: var(--shadow-2); }
+.ma-dlg::backdrop{ background: var(--scrim); }
+.ma-dlg-head{ display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); }
+.ma-dlg-head h2{ margin: 0; flex: 1; font-size: var(--text-lg); }
+.ma-dlg-body{ display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); }
+.ma-dlg-body p{ margin: 0; }
+.ma-dlg-foot{ display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); background: var(--raised);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.ma-dlg .k-error:empty{ display: none; }
+.ma-dlg textarea.k-control{ width: 100%; min-height: 72px; resize: vertical; height: auto; padding: 8px 10px; }
+.ma-dlg .k-field > span{ font-size: var(--text-sm); color: var(--fg-muted); font-weight: var(--weight-medium); }
+@media (max-width: 560px){ .ma-dlg-body, .ma-dlg-foot{ padding-left: var(--sp-4); padding-right: var(--sp-4); } }
+.lic-dlg{ width: min(720px, calc(100vw - 32px)); }
+.lic-group{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin: 0; padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--raised); min-width: 0; }
+.lic-group > legend{ padding: 0 6px; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--fg); }
+@media (max-width: 560px){ .lic-group{ grid-template-columns: minmax(0, 1fr); } }
+.lic-dlg[open]{ display: flex; flex-direction: column; }
+.lic-dlg .ma-dlg-body{ flex: 1; min-height: 0; overflow-y: auto; }
+.dep-add, .dep-row{ display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto auto; gap: var(--sp-2); align-items: center; }
+.dep-add{ grid-template-columns: 9rem minmax(0, 1fr) auto; }
+.dep-rows{ display: grid; gap: var(--sp-2); }
+@media (max-width: 560px){ .dep-add, .dep-row{ grid-template-columns: minmax(0, 1fr); } }

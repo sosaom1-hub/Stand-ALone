@@ -1,0 +1,17 @@
+/* transfer slips between sites */
+.tr-list h3{ display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--text-md); }
+.tr-rows{ display: grid; }
+.tr-row{ display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) minmax(0, 1.2fr) max-content max-content; gap: var(--sp-3);
+  align-items: center; padding: var(--sp-2) 0; border-top: 1px solid var(--line); font-size: var(--text-sm); }
+.tr-row:first-child{ border-top: 0; }
+.tr-row b{ font-family: var(--font-mono); font-size: var(--text-xs); }
+.tr-why{ color: var(--fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-acts{ display: inline-flex; align-items: center; gap: var(--sp-1); }
+.tr-acts .k-error:empty{ display: none; }
+.tr-done{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--fg); }
+.tr-done svg{ color: var(--ok); }
+.tr-done p{ margin: 0; }
+@media (max-width: 860px){
+  .tr-row{ grid-template-columns: minmax(0, 1fr) max-content; }
+  .tr-why{ grid-column: 1 / -1; }
+}

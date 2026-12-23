@@ -1,0 +1,50 @@
+/* Document-level defaults from the tokens: type, the parts browsers draw themselves
+   (selection, caret, scrollbars, focus) and tabular numbers. */
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea{ font: inherit; color: inherit; }
+::selection{ background: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--fg); }
+input, textarea{ caret-color: var(--accent); }
+:focus-visible{ outline: 2px solid var(--focus); outline-offset: 2px; }
+/* press feedback (UX.12, DESIGN.md motion): icon buttons, segmented options, toolbar toggles, the rail, filter chips.
+   `scale`, not `transform`, so it never fights a component's own transform; never on table rows or drag handles. */
+.k-ibtn:active, .k-seg-opt:active, .tg:active, .rail-link:active, .rail-toggle:active, .rr-chip:active{ scale: .97; }
+@media (prefers-reduced-motion: reduce){
+  .k-ibtn:active, .k-seg-opt:active, .tg:active, .rail-link:active, .rail-toggle:active, .rr-chip:active{ scale: none; }
+}
+code, kbd, .mono{ font-family: var(--font-mono); font-size: 0.95em; }
+table, .num, .mono{ font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4{ line-height: 1.25; letter-spacing: -0.01em; font-weight: var(--weight-semibold); text-wrap: balance; }
+
+/* scrollbars from the palette */
+*{ scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar{ width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb{ background: var(--line-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track{ background: transparent; }
+
+.i{ flex: none; display: inline-block; vertical-align: -0.15em; }
+.sr-only{ position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* skip link: hidden until a keyboard user tabs onto it */
+.skip{ position: absolute; left: 8px; top: -48px; z-index: 50; padding: 8px 12px; border-radius: var(--radius-md);
+  background: var(--accent); color: var(--accent-fg); font-weight: var(--weight-semibold); text-decoration: none; }
+.skip:focus{ top: 8px; }
+
+/* ---- dark ↔ light switch (lib/theme.ts) ----
+   View Transitions: the old page stays still while the new one is revealed as a growing circle (JS sets the clip-path).
+   Fallback: html.theme-fade eases colours for one switch only, so normal hovers keep their own timing. */
+::view-transition-old(root), ::view-transition-new(root){ animation: none; mix-blend-mode: normal; }
+::view-transition-new(root){ z-index: 2; }
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after{
+  transition: background-color var(--dur-theme) var(--ease-in-out), border-color var(--dur-theme) var(--ease-in-out),
+    color var(--dur-theme) var(--ease-in-out), fill var(--dur-theme) var(--ease-in-out), stroke var(--dur-theme) var(--ease-in-out) !important;
+}

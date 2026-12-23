@@ -1,0 +1,44 @@
+# Quick start:  cp .env.docker.example .env  →  edit it  →  docker compose up -d  →  http://localhost:8000
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: itops
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: itops
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itops -d itops"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: .env
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://itops:${DB_PASSWORD}@db:5432/itops
+      UPLOAD_DIR: /data/uploads
+      IMPORT_DIR: /data/imports
+      BACKUP_DIR: /data/backups
+      KEYS_FILE: /data/keys.json
+    ports: ["${PORT:-8000}:8000"]
+    volumes: [data:/data]
+
+  monitor:  # ping / TCP / HTTP checks, alerts, nightly backup
+    build: .
+    restart: unless-stopped
+    depends_on: { app: { condition: service_started } }
+    env_file: .env
+    environment:
+      <<: *env
+      RUN_MIGRATIONS: "0"
+    command: ["python", "-m", "app.monitor"]
+    sysctls: { net.ipv4.ping_group_range: "0 2147483647" }  # ping without root
+    volumes: [data:/data]
+
+volumes:
+  db:
+  data:

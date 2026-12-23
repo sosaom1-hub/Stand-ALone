@@ -1,0 +1,2 @@
+/* q-name-th-en: the English name under the Thai one */
+.name-en{ display: block; color: var(--fg-muted); font-size: var(--text-sm); font-weight: 400; }

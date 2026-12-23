@@ -1,0 +1,27 @@
+/* Phase 8: alert mail settings in the "แจ้งเตือน" tab (Admin) — statuses are words, colour only helps */
+.notify-box{ margin-top: var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-2); }
+.notify-box > summary{ cursor: pointer; font-weight: var(--weight-semibold); font-size: var(--text-sm); display: flex; align-items: center; gap: 6px; }
+.ns-form{ display: grid; gap: var(--sp-2); margin-top: var(--sp-2); font-size: var(--text-sm); }
+.ns-form .fld{ display: grid; gap: 4px; }
+.ns-form input[type=email], .ns-form textarea{ width: 100%; box-sizing: border-box; font: inherit; }
+.ns-switch, .ns-check, .ns-radio{ display: flex; gap: 8px; align-items: center; }
+.ns-sev{ border: 0; padding: 0; margin: 0; display: grid; gap: 4px; } .ns-sev legend{ padding: 0; margin-bottom: 2px; color: var(--fg-muted); }
+.ns-smtp{ margin: 0; display: flex; gap: 6px; align-items: flex-start; color: var(--fg-muted); font-size: var(--text-xs); }
+.ns-smtp[data-ok=false]{ color: var(--warn); }
+.ns-ok{ margin: 0; color: var(--ok); } .ns-ok:empty, .ns-form .err:empty{ display: none; }
+.ns-form .row{ display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.ns-h{ margin: var(--sp-3) 0 4px; color: var(--fg-muted); font-size: var(--text-xs); }
+.ns-log{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--text-xs); }
+.ns-log li{ display: grid; gap: 2px; overflow-wrap: anywhere; } .ns-log b{ font-weight: var(--weight-medium); }
+.ns-log small{ color: var(--fg-muted); }
+.ns-log [data-status=failed] small:first-of-type, .ns-log [data-status=expired] small:first-of-type{ color: var(--down); }
+.ns-log .ns-error{ color: var(--warn); }
+/* Microsoft Teams */
+.ns-hook{ border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--sp-2) var(--sp-3); display: grid; gap: var(--sp-2); }
+.ns-hook legend{ padding: 0 4px; font-weight: var(--weight-semibold); }
+.ns-steps{ margin: 0; padding-left: 1.2em; display: grid; gap: 2px; font-size: var(--text-xs); color: var(--fg-muted); }
+.ns-hint{ color: var(--fg-muted); }
+/* a site's own recipients, one row each */
+.ns-sites{ display: grid; gap: 8px; margin-top: 12px; }
+.ns-site{ display: grid; grid-template-columns: minmax(120px, 180px) 1fr auto; gap: 8px; align-items: center; }
+@media (max-width: 560px){ .ns-site{ grid-template-columns: 1fr; } }

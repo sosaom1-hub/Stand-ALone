@@ -1,0 +1,25 @@
+# secrets
+.env
+*.env
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# uploaded files (runtime data)
+backend/var/
+# node / build
+frontend/test-results/
+frontend/playwright-report/
+frontend/.e2e-uploads/
+node_modules/
+dist/
+backend/app/static/
+# os
+.DS_Store
+backend/VERSION

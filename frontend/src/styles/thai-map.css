@@ -1,0 +1,68 @@
+/* the sites map: the land with a gradient and a soft glowing edge, pins that drop in and
+   pulse while the site is open, a card on hover. Motion is transform/opacity only and stops for reduced motion. */
+.tm{ margin: 0; display: grid; justify-items: center; gap: var(--sp-2); padding: var(--sp-4); background: var(--panel);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.tm-stage{ position: relative; width: 100%; max-width: 260px; }
+.tm-svg{ display: block; width: 100%; height: auto; max-height: 460px; overflow: visible; }
+.tm-g1{ stop-color: color-mix(in srgb, var(--accent) 26%, var(--panel)); }
+.tm-g2{ stop-color: color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+.tm-land{ stroke: color-mix(in srgb, var(--accent) 55%, var(--line)); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tm-edge{ fill: none; stroke: var(--accent); stroke-width: 22; stroke-linejoin: round; opacity: .35; }
+
+.tm-pin{ cursor: pointer; outline: none; transform-box: fill-box; transform-origin: 50% 100%;
+  animation: tm-drop var(--dur-move) var(--ease-out) both; }
+.tm-pin[data-i="1"]{ animation-delay: 70ms; } .tm-pin[data-i="2"]{ animation-delay: 140ms; } .tm-pin[data-i="3"]{ animation-delay: 210ms; }
+.tm-pin[data-i="4"]{ animation-delay: 280ms; } .tm-pin[data-i="5"]{ animation-delay: 350ms; } .tm-pin[data-i="6"]{ animation-delay: 420ms; }
+.tm-pin[data-i="7"]{ animation-delay: 490ms; } .tm-pin[data-i="8"]{ animation-delay: 560ms; } .tm-pin[data-i="9"]{ animation-delay: 630ms; }
+.tm-pin[data-i="10"]{ animation-delay: 700ms; } .tm-pin[data-i="11"]{ animation-delay: 770ms; } .tm-pin[data-i="12"]{ animation-delay: 840ms; }
+@keyframes tm-drop{ from{ opacity: 0; transform: translateY(-60%) scale(.6); } to{ opacity: 1; transform: none; } }
+
+.tm-dot{ fill: var(--accent); stroke: var(--panel); stroke-width: 2; vector-effect: non-scaling-stroke;
+  transform-box: fill-box; transform-origin: center; transition: transform var(--dur-instant) var(--ease-out); }
+.tm-core{ fill: var(--accent-fg); opacity: .9; pointer-events: none; }
+.tm-ring{ fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none;
+  transform-box: fill-box; transform-origin: center; animation: tm-pulse 2.4s var(--ease-out) infinite; }
+@keyframes tm-pulse{ from{ opacity: .7; transform: scale(1); } to{ opacity: 0; transform: scale(2.3); } }
+.tm-pin[data-status=closed] .tm-dot{ fill: color-mix(in srgb, var(--fg-muted) 60%, var(--panel)); }
+.tm-pin[data-status=closed] .tm-core{ fill: var(--panel); }
+.tm-pin:hover .tm-dot, .tm-pin:focus-visible .tm-dot, .tm-pin.is-hot .tm-dot{ transform: scale(1.18); stroke: var(--fg); }
+.tm-pin:focus-visible .tm-dot{ stroke: var(--focus); stroke-width: 3; }
+.tm-cluster .tm-dot{ fill: color-mix(in srgb, var(--accent) 85%, var(--panel)); }
+.tm-count{ fill: var(--accent-fg); font-weight: 700; pointer-events: none; } /* its size is an attribute, scaled with the zoom */
+
+.tm-card{ position: absolute; z-index: 3; display: grid; gap: 2px; min-width: 160px; max-width: 240px; padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--overlay); box-shadow: var(--shadow-2);
+  transform: translate(-50%, calc(-100% - 14px)); pointer-events: none; animation: tm-card var(--dur-quick) var(--ease-out); }
+.tm-card[hidden]{ display: none; }
+.tm-card.is-below{ transform: translate(-50%, 18px); }
+.tm-card b{ font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.tm-card span{ font-size: var(--text-xs); color: var(--fg); }
+.tm-card small{ font-size: var(--text-xs); color: var(--fg-muted); }
+@keyframes tm-card{ from{ opacity: 0; } to{ opacity: 1; } }
+
+.tm-tip{ margin: 0; min-height: 1.4em; font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.tm-missing{ margin: 0; font-size: var(--text-xs); color: var(--fg-muted); }
+.tm-missing:empty{ display: none; }
+/* the list row of the pin under the pointer (the page's [data-site] rows) */
+.sw-row.is-hot{ background: var(--accent-soft); }
+
+@media (prefers-reduced-motion: reduce){
+  .tm-pin, .tm-ring, .tm-card{ animation: none; }
+  .tm-dot{ transition: none; }
+  .tm-ring{ opacity: .35; transform: scale(1.5); }
+}
+
+/* q24-fault: a site with devices showing ขัดข้อง / เฝ้าระวัง takes that colour; the card counts them */
+.tm-pin[data-tone=down] .tm-dot, .tm-cluster[data-tone=down] .tm-dot{ fill: var(--down); }
+.tm-pin[data-tone=down] .tm-ring{ stroke: var(--down); }
+.tm-pin[data-tone=warn] .tm-dot, .tm-cluster[data-tone=warn] .tm-dot{ fill: var(--warn); }
+.tm-pin[data-tone=warn] .tm-ring{ stroke: var(--warn); }
+.tm-pin[data-tone] .tm-core{ fill: var(--panel); }
+.tm-faults{ font-weight: var(--weight-medium); }
+.tm-faults[data-tone=down]{ color: var(--down); } .tm-faults[data-tone=warn]{ color: var(--warn); }
+/* zoom: buttons in the map's corner; dragging pans once zoomed in */
+.tm-tools{ position: absolute; top: 0; right: 0; z-index: 2; display: grid; gap: 2px; padding: 2px; border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--panel) 85%, transparent); border: 1px solid var(--line); }
+.tm.is-zoomed .tm-svg{ cursor: grab; touch-action: none; overflow: hidden; } /* zoomed: the land stays inside the map */
+.tm.is-zoomed .tm-svg:active{ cursor: grabbing; }
+.tm-pins.tm-still .tm-pin{ animation: none; } /* redrawn by a zoom: no drop-in */

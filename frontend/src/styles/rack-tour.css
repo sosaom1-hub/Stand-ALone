@@ -1,0 +1,23 @@
+/* go-to-rack chips and the tour toggle: one row, the same height as the toolbar groups */
+.bar .rack-tour{ align-items: center; max-width: min(720px, 100%); min-width: 0; }
+/* the chips scroll sideways (wheel, swipe) rather than wrapping into a tall box; edges fade when there is more */
+.bar .rack-tour .rack-go{ display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  scroll-padding-inline: 16px; mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); padding-inline: 4px; }
+.bar .rack-tour .rack-go:not(:empty){ border-left: 1px solid var(--line); margin-left: 2px; padding-left: 6px; }
+.bar .rack-tour .rack-go::-webkit-scrollbar{ display: none; }
+/* block, not the toolbar's centred inline-flex: a long name is cut at its end with "…", never in the middle */
+.bar .rack-tour button[data-rack]{ position: relative; display: block; flex: none; max-width: 18ch; line-height: 30px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; padding: 0 12px; }
+.bar .rack-tour button[data-rack][aria-current="true"]{ background: var(--raised); color: var(--fg); box-shadow: var(--shadow-1);
+  padding-left: 22px; }
+.bar .rack-tour button[data-rack][aria-current="true"]::before{ content: ""; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px;
+  margin-top: -3px; border-radius: 50%; background: var(--accent); }
+/* the tour toggle leads the row, set off by a hairline; running = filled accent with a countdown underneath */
+.bar .rack-tour button[data-tour]{ position: relative; flex: none; overflow: hidden; padding: 0 12px 0 10px; }
+.bar .rack-tour button[data-tour] .ti{ display: inline-flex; }
+.bar .rack-tour button[data-tour][aria-pressed="true"]{ background: var(--accent) !important; color: var(--accent-fg) !important; }
+.bar .rack-tour button[data-tour] .tick{ position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left;
+  transform: scaleX(0); background: currentColor; opacity: 0.55; }
+.bar .rack-tour button[data-tour].ticking .tick{ animation: tour-tick 4.5s linear both; } /* = TOUR_MS */
+@keyframes tour-tick{ from{ transform: scaleX(0); } to{ transform: scaleX(1); } }
+@media (max-width: 640px){ .bar .rack-tour button[data-rack]{ max-width: 11ch; } }

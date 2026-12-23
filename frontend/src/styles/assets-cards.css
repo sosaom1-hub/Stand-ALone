@@ -1,0 +1,22 @@
+/* q-assets-page: below 600 px each asset is a card (label · value per line) instead of a table row */
+@media (max-width: 600px){
+  /* nav-rail B: on a phone the import button is its icon, so เพิ่มทรัพย์สิน stays in view; the name stays for screen readers */
+  /* one line on a phone: the bottom bar's ผัง does what the X does, and the cards show the count by themselves */
+  .assets-page .page-head h2{ white-space: nowrap; }
+  .assets-page .page-head > .count, .assets-page .page-head > .k-ibtn:last-child{ display: none; }
+  #import-btn .k-btn-label{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .assets-page .k-table-wrap{ overflow: visible; border: 0; background: none; }
+  .assets-page .k-table, .assets-page .k-table tbody{ display: block; }
+  .assets-page .k-table thead{ display: none; }
+  .assets-page .k-table tbody tr{ display: block; }
+  .assets-page .k-table tbody tr[data-id]{ display: flex; flex-direction: column; position: relative; margin-bottom: var(--sp-3); padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); }
+  .assets-page .k-table tbody td{ display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3);
+    padding: 2px 0; border: 0; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+  .assets-page .k-table tbody td[data-label]::before{ content: attr(data-label); flex: none; color: var(--fg-muted);
+    font-size: var(--text-sm); text-align: left; }
+  .assets-page .k-table tbody td:empty{ display: none; } /* a card lists only what the asset has */
+  .assets-page .k-table tbody td[data-col="name"]{ order: -1; padding-right: var(--sp-6); font-weight: 600; text-align: left; }
+  .assets-page .k-table tbody td[data-col="name"]::before{ content: none; }
+  .assets-page .k-table tbody td.sel{ position: absolute; top: var(--sp-2); right: var(--sp-2); padding: 0; }
+}

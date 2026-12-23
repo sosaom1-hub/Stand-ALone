@@ -1,0 +1,8 @@
+/* P6.12c: everyone is told while a restore swaps the database (status in words + an icon, not colour alone) */
+.maint-banner{ position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1000; max-width: min(720px, calc(100vw - 32px));
+  display: flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--warn) 18%, var(--panel)); border: 1px solid color-mix(in srgb, var(--warn) 55%, var(--line));
+  color: var(--fg); box-shadow: var(--shadow-2); font-size: var(--text-sm); }
+.maint-banner[hidden]{ display: none; }
+.maint-banner svg{ color: var(--warn); flex: none; }
+.maint-release{ top: auto; bottom: 8px; } /* never on top of the restore banner */

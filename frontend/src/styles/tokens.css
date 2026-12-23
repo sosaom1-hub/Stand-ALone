@@ -1,0 +1,99 @@
+/* Design tokens — the only place colours, type, spacing, radii, shadows and motion are defined.
+   Rules and rationale: DESIGN.md. Contrast of every text/surface pair is checked in tests/tokens.test.ts. */
+
+/* Dark "control room" (default) */
+:root{
+  --canvas: #0a0e14;
+  --panel: #0f151d;
+  --raised: #151c27;
+  --overlay: #1b2431;
+  --line: #222c3a;
+  --line-strong: #5c6d85;
+  --fg: #e7edf4;
+  --fg-muted: #98a6b8;
+  --accent: #3eaee3;   /* brand accent, lifted for dark (change to your colour) */
+  --accent-fg: #03192b;
+  --accent-soft: #0d2638;
+  --focus: #7cc8f0;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --down: #fb7185;
+  --nodata: #a3b0c2;
+  --maint: #b4a5ff;
+  --hue-orange: #fb923c; /* extra KPI colours (dashboard cards) */
+  --hue-teal: #2dd4bf;
+  --scrim: rgba(2, 6, 12, 0.62);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+/* Light */
+:root[data-theme=light]{
+  --canvas: #eef1f5;
+  --panel: #ffffff;
+  --raised: #f6f8fb;
+  --overlay: #ffffff;
+  --line: #dde3eb;
+  --line-strong: #768396;
+  --fg: #0e1724;
+  --fg-muted: #4a586b;
+  --accent: #0a5598;   /* brand accent (change to your colour) */
+  --accent-fg: #ffffff;
+  --accent-soft: #e4f0fa;
+  --focus: #1f74c0;
+  --ok: #047857;
+  --warn: #a16207;
+  --down: #be123c;
+  --nodata: #526174;
+  --maint: #6d28d9;
+  --hue-orange: #c2410c;
+  --hue-teal: #0f766e;
+  --scrim: rgba(15, 23, 36, 0.38);
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06), 0 2px 8px rgba(16, 24, 40, 0.06);
+  --shadow-2: 0 4px 12px rgba(16, 24, 40, 0.08), 0 16px 40px rgba(16, 24, 40, 0.12);
+  color-scheme: light;
+}
+
+/* Theme-independent scales */
+:root{
+  --font-sans: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  /* type scale: fixed rem, ratio ≈ 1.15 */
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-md: 0.875rem;  /* 14 — body */
+  --text-lg: 1rem;      /* 16 */
+  --text-xl: 1.125rem;  /* 18 */
+  --text-2xl: 1.375rem; /* 22 */
+  --text-3xl: 1.75rem;  /* 28 */
+  --leading: 1.55;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  /* spacing: 4 px grid */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --control-h: 36px;
+  --control-h-sm: 30px;
+  /* motion — same numbers as scene/tween.ts DUR; animate transform/opacity only */
+  --dur-instant: 90ms;  /* hover, press */
+  --dur-quick: 160ms;   /* menus, tooltips, tab switch */
+  --dur-move: 240ms;    /* panels, drawer, table rows */
+  --dur-scene: 450ms;   /* camera flights, page → floor */
+  --dur-fade: 160ms;    /* the one thing reduced motion keeps (shortened) */
+  --dur-theme: 560ms;   /* dark ↔ light reveal (lib/theme.ts reads the same number) */
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+  --dur-fast: var(--dur-instant); /* older names */
+  --dur: var(--dur-move);
+
+}
+
+@media (prefers-reduced-motion: reduce){
+  :root{ --dur-instant: 0ms; --dur-quick: 0ms; --dur-move: 0ms; --dur-scene: 0ms; --dur-fade: 80ms; }
+}

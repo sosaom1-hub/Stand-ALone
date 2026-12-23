@@ -1,0 +1,37 @@
+/* drawer → การเชื่อมต่อ: the route, a port grid, the cable list, the add/edit form */
+.links-tab{ display: grid; gap: var(--sp-3); }
+.links-tab h3{ margin: 0 0 var(--sp-1); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.lk-route{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-1); margin: 0; font-size: var(--text-sm); }
+.lk-k{ font-size: var(--text-xs); color: var(--fg-muted); margin-right: var(--sp-1); }
+.lk-arrow{ color: var(--fg-muted); }
+.lk-open{ padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-align: left; }
+.lk-open:hover{ text-decoration: underline; }
+.lk-ports{ display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 4px; }
+.lk-ports button{ display: grid; gap: 1px; min-height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--panel); color: var(--fg-muted); font: inherit; font-size: var(--text-xs); cursor: pointer; text-align: center; overflow: hidden; }
+.lk-ports button b{ color: var(--fg); }
+.lk-ports button small{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lk-ports button[data-used="true"]{ border-color: var(--accent); background: var(--raised); color: var(--fg); }
+.lk-ports button[data-status="down"]{ border-color: var(--down); }
+.lk-ports button[data-status="warn"]{ border-color: var(--warn); }
+.lk-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lk-list li{ display: grid; grid-template-columns: 4.5em 1fr auto; gap: var(--sp-2); align-items: start; padding: var(--sp-1) 0;
+  border-bottom: 1px solid var(--line); }
+.lk-port{ font-family: var(--font-mono, monospace); font-size: var(--text-sm); }
+.lk-peer{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.lk-peer .dot{ display: inline-block; }
+.lk-extra{ flex-basis: 100%; color: var(--fg-muted); font-size: var(--text-xs); }
+.lk-acts{ display: flex; gap: 2px; }
+.lk-form{ display: grid; gap: var(--sp-2); padding: var(--sp-2); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.lk-form label, .lk-count label{ display: grid; gap: 2px; font-size: var(--text-xs); color: var(--fg-muted); }
+.lk-form input, .lk-form select, .lk-count input{ font: inherit; font-size: var(--text-sm); }
+.lk-fixed{ margin: 0; font-size: var(--text-sm); }
+.lk-hits{ display: grid; gap: 2px; }
+.lk-hits button{ text-align: left; padding: 4px var(--sp-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--panel); color: var(--fg); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.lk-hits small{ color: var(--fg-muted); }
+.lk-count{ align-items: end; gap: var(--sp-2); }
+.lk-count input{ width: 7em; }
+.lk-xlsx{ font-size: var(--text-sm); color: var(--accent); }
+/* the 2D plan: far ends of the open device's cables */
+.p2-asset.linked .p2-dot, .p2-asset.linked .p2-rack{ stroke: var(--accent); stroke-width: 0.06; stroke-dasharray: 0.12 0.08; }

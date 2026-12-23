@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="169" viewBox="0 0 320 169">
+  <!-- Neutral placeholder mark: replace this file with your company's logo (same 320×169 box). -->
+  <rect x="96" y="20" width="128" height="129" rx="22" fill="#0a5598"/>
+  <g fill="#ffffff">
+    <rect x="124" y="46" width="72" height="14" rx="3"/>
+    <rect x="124" y="70" width="72" height="14" rx="3" opacity=".85"/>
+    <rect x="124" y="94" width="72" height="14" rx="3" opacity=".7"/>
+    <circle cx="186" cy="53" r="3" fill="#3eaee3"/>
+    <circle cx="186" cy="77" r="3" fill="#3eaee3"/>
+    <circle cx="186" cy="101" r="3" fill="#3eaee3"/>
+    <rect x="124" y="118" width="72" height="6" rx="3" opacity=".5"/>
+  </g>
+</svg>

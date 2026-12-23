@@ -1,0 +1,57 @@
+/* Search across floors in the header (ui/global-search.ts, Task 16) */
+.gs{ position: relative; flex: 0 1 340px; min-width: 180px; }
+.gs-box{ display: flex; align-items: center; gap: var(--sp-2); height: 38px; padding: 0 var(--sp-2) 0 var(--sp-3);
+  border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); color: var(--fg-muted); cursor: text;
+  transition: border-color var(--dur-fast) var(--ease-out); }
+.gs-box:hover{ border-color: var(--line-strong); }
+.gs-box:focus-within{ border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+#global-search, #global-search:focus{ flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--fg);
+  outline: none; box-shadow: none; padding: 0; border-radius: 0; }
+.gs-kbd{ flex: none; font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1; padding: 3px 5px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line); color: var(--fg-muted); }
+.gs-box:focus-within .gs-kbd{ display: none; }
+.gs-list{ position: absolute; left: 0; top: calc(100% + 6px); z-index: 50; width: max(100%, 380px); max-height: min(60vh, 440px);
+  overflow-y: auto; margin: 0; padding: 4px; list-style: none; background: var(--overlay); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
+.gs-list[hidden]{ display: none; }
+.gs-opt{ display: flex; align-items: center; gap: var(--sp-2); padding: 6px var(--sp-2); border-radius: var(--radius-md); cursor: pointer; }
+.gs-opt[aria-selected=true]{ background: var(--accent-soft); }
+.gs-ic{ display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: var(--radius-sm); background: var(--raised); color: var(--fg-muted); }
+.gs-opt[aria-selected=true] .gs-ic{ color: var(--accent); }
+.gs-tx{ display: grid; min-width: 0; }
+.gs-nm{ font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gs-sub{ font-size: var(--text-xs); color: var(--fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gs-m{ color: var(--fg); font-weight: var(--weight-medium); }
+.gs-opt.waiting .gs-nm{ color: var(--fg-muted); }
+.gs-empty{ padding: var(--sp-3); font-size: var(--text-sm); color: var(--fg-muted); }
+/* pages and modules (Q17): a group heading over each kind, an arrow on the page rows */
+.gs-group{ padding: var(--sp-2) var(--sp-2) 2px; font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--fg-muted); }
+.gs-group + .gs-opt{ margin-top: 0; }
+.gs-opt + .gs-group{ margin-top: 4px; border-top: 1px solid var(--line); padding-top: var(--sp-2); }
+.gs-page .gs-ic{ background: var(--accent-soft); color: var(--accent); }
+.gs-go{ margin-left: auto; display: grid; place-items: center; color: var(--fg-muted); opacity: 0; transition: opacity var(--dur-instant) var(--ease-out); }
+.gs-opt[aria-selected=true] .gs-go{ opacity: 1; color: var(--accent); }
+/* the section a search took you to lights up once */
+.nav-flash{ position: relative; }
+.nav-flash::after{ content: ""; position: absolute; inset: -4px; border-radius: var(--radius-lg); pointer-events: none;
+  border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent);
+  animation: nav-flash 1400ms var(--ease-out) forwards; }
+@keyframes nav-flash{ 0%{ opacity: 0; } 15%{ opacity: 1; } 100%{ opacity: 0; } }
+@media (prefers-reduced-motion: reduce){ .nav-flash::after{ animation-duration: 1ms; } }
+/* the header's 1st fit step (ui/header-fit.ts, Q21): an icon that opens into a field (click, Ctrl+K or /) */
+@media (min-width: 861px){
+  header.top > .gs{ flex: 0 1 560px; min-width: 220px; } /* §37: the search may grow to 560 px */
+  header.top:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) > .gs{ flex: 0 0 auto; min-width: 0; width: var(--control-h); height: var(--control-h); }
+  header.top:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .gs-box{ width: var(--control-h); padding: 0; gap: 0; justify-content: center; }
+  header.top:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .gs-box #global-search,
+  header.top:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .gs-kbd{ width: 0; flex: 0 0 0; opacity: 0; }
+  header.top:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .gs:focus-within .gs-box{ position: absolute; left: 0; top: 0; z-index: 51;
+    width: min(420px, 60vw); padding: 0 var(--sp-2) 0 var(--sp-3); gap: var(--sp-2); justify-content: flex-start; background: var(--panel); }
+  header.top:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) .gs:focus-within .gs-box #global-search{ flex: 1; width: auto; opacity: 1; }
+}
+/* small screens: the search gets its own row under the header */
+@media (max-width: 860px){
+  .gs{ order: 99; flex: 1 1 100%; }
+  .gs-kbd{ display: none; }
+  .gs-list{ width: 100%; }
+}

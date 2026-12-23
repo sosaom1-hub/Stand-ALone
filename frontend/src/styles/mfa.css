@@ -1,0 +1,43 @@
+/* the second sign-in step and the first 2FA set-up, inside the login card */
+.mfa-backup{ display: grid; gap: var(--sp-4); margin-top: var(--sp-6); }
+.mfa-how{ margin: 0; font-size: var(--text-xs); color: var(--fg-muted); }
+.mfa-time{ font-variant-numeric: tabular-nums; }
+.mfa-links{ display: flex; justify-content: space-between; gap: var(--sp-2); flex-wrap: wrap; }
+.mfa-link{ border: 0; background: none; padding: 4px 0; color: var(--accent); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.mfa-link:hover{ text-decoration: underline; }
+.mfa-link:focus-visible, .mfa-btn:focus-visible{ outline: 2px solid var(--focus); outline-offset: 2px; }
+.mfa-steps{ margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: var(--text-sm); color: var(--fg-muted); }
+/* the QR stays black on white in both themes: phone cameras read that best */
+.mfa-qr{ justify-self: center; width: 176px; height: 176px; display: grid; place-items: center; background: #fff;
+  border-radius: var(--radius-md); padding: 8px; box-sizing: border-box; }
+.mfa-qr svg{ width: 100%; height: 100%; }
+.mfa-wait{ font-size: var(--text-xs); color: #555; text-align: center; }
+.mfa-key{ justify-self: center; font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--text-sm);
+  letter-spacing: .04em; overflow-wrap: anywhere; text-align: center; user-select: all; }
+.mfa-key:empty{ display: none; }
+.mfa-codes{ margin: 0; padding: var(--sp-2) var(--sp-3); display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px var(--sp-4);
+  list-style: none; border: 1px dashed var(--line); border-radius: var(--radius-md); font-size: var(--text-sm); }
+.mfa-actions{ display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.mfa-btn{ display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: none; color: var(--fg); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.mfa-note{ margin: 0; font-size: var(--text-xs); color: var(--fg-muted); }
+.mfa-note:empty{ display: none; }
+.lg-submit:disabled{ opacity: .55; cursor: not-allowed; }
+@media print{
+  .lg-stage, .lg-scrim, .lg-left, .lg-theme, .lg-foot, .mfa-actions, .mfa-backup .lg-check, .mfa-backup .lg-submit{ display: none !important; }
+}
+/* account menu › ความปลอดภัย */
+.sec-dlg{ width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line);
+  border-radius: var(--radius-lg, 12px); background: var(--panel); color: var(--fg); box-shadow: var(--shadow-2); }
+.sec-dlg::backdrop{ background: rgb(0 0 0 / .35); }
+.sec-head{ display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+.sec-head h2{ margin: 0; flex: 1; font-size: var(--text-lg); }
+.sec-body{ display: grid; gap: var(--sp-3); padding: var(--sp-4); }
+.sec-body p{ margin: 0; }
+.sec-state{ font-weight: var(--weight-semibold); }
+.sec-state.ok{ color: var(--ok); }
+.sec-acts{ display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.sec-form{ display: grid; gap: var(--sp-2); }
+.sec-form h3{ margin: 0; font-size: var(--text-md); }
+.sec-form input{ font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--canvas); color: var(--fg); }
+.sec-dlg .mfa-backup{ margin-top: 0; }

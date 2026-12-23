@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คู่มือการใช้งาน Stand-ALone IT Ops</title>
+<style>
+  /* Latin and Thai as separate families: one unicode-ranged family mixes up the glyphs in WeasyPrint */
+  @font-face { font-family: "Plex Latin"; font-weight: 400; src: url("../../backend/app/fonts/ibm-plex-sans-thai-latin-400-normal.woff") format("woff"); }
+  @font-face { font-family: "Plex Latin"; font-weight: 700; src: url("../../backend/app/fonts/ibm-plex-sans-thai-latin-700-normal.woff") format("woff"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 400; src: url("../../backend/app/fonts/ibm-plex-sans-thai-thai-400-normal.woff") format("woff"); }
+  @font-face { font-family: "Plex Thai"; font-weight: 700; src: url("../../backend/app/fonts/ibm-plex-sans-thai-thai-700-normal.woff") format("woff"); }
+  @page { size: A4; margin: 20mm 18mm 20mm 18mm;
+    @bottom-center { content: "Stand-ALone IT Ops · คู่มือการใช้งาน · หน้า " counter(page); font: 8.5pt "Plex Latin", "Plex Thai"; color: #64748b; } }
+  @page :first { @bottom-center { content: none; } }
+  :root { --accent: #0a5598; --soft: #e8f1fa; --line: #d7dee8; --muted: #5b6676; }
+  html { font: 10.5pt/1.65 "Plex Latin", "Plex Thai", sans-serif; color: #1e293b; }
+  h1, h2, h3 { line-height: 1.3; color: #0f172a; }
+  h2 { font-size: 17pt; margin: 0 0 6mm; padding-bottom: 2mm; border-bottom: 2px solid var(--accent); page-break-before: always; }
+  h2 .n { color: var(--accent); margin-right: 3mm; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; color: var(--accent); }
+  p { margin: 0 0 3mm; }
+  ol, ul { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  img.shot { width: 100%; border: 1px solid var(--line); border-radius: 3mm; margin: 2mm 0 1mm; }
+  .cap { font-size: 8.5pt; color: var(--muted); text-align: center; margin-bottom: 4mm; }
+  .tip { background: var(--soft); border-left: 3pt solid var(--accent); padding: 2.5mm 4mm; border-radius: 1.5mm; margin: 3mm 0; }
+  .warn { background: #fff4e5; border-left: 3pt solid #d97706; padding: 2.5mm 4mm; border-radius: 1.5mm; margin: 3mm 0; }
+  kbd, code { font-family: "Plex Latin", "Plex Thai", monospace; background: #eef2f7; border: 1px solid var(--line); border-radius: 1mm; padding: 0 1.2mm; font-size: 9pt; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 3mm 4mm; border-radius: 2mm; font-size: 8.8pt; white-space: pre-wrap; }
+  pre code { background: none; border: 0; color: inherit; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; }
+  th, td { border: 1px solid var(--line); padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .b { font-weight: 700; }
+  /* cover */
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .logo { width: 42mm; }
+  .cover h1 { font-size: 30pt; margin: 6mm 0 2mm; }
+  .cover .sub { font-size: 14pt; color: var(--accent); margin-bottom: 10mm; }
+  .cover img.hero { width: 100%; border-radius: 3mm; border: 1px solid var(--line); }
+  .cover .meta { margin-top: 8mm; color: var(--muted); font-size: 9.5pt; }
+  /* contents */
+  .toc { page-break-before: always; }
+  .toc ol { list-style: none; padding: 0; columns: 1; }
+  .toc li { border-bottom: 1px dotted var(--line); padding: 1.4mm 0; }
+  .toc a { color: inherit; text-decoration: none; }
+  .toc a::after { content: target-counter(attr(href), page); float: right; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <img class="logo" src="../../frontend/src/assets/logo.svg" alt="">
+  <h1>Stand-ALone IT Ops</h1>
+  <div class="sub">คู่มือการใช้งาน · ผังอาคาร 3D · ทรัพย์สิน IT · ตู้ Rack · การแจ้งเตือน</div>
+  <img class="hero" src="../images/floor-3d.png" alt="">
+  <div class="meta">รุ่น Community · ใช้กับระบบที่ติดตั้งจาก github.com/sosaom1-hub/Stand-ALone</div>
+</section>
+
+<section class="toc">
+  <h1>สารบัญ</h1>
+  <ol>
+    <li><a href="#s1">1. ระบบนี้คืออะไร</a></li>
+    <li><a href="#s2">2. ติดตั้งระบบ (Docker)</a></li>
+    <li><a href="#s3">3. เข้าสู่ระบบและยืนยัน 2 ขั้น</a></li>
+    <li><a href="#s4">4. รู้จักหน้าจอ</a></li>
+    <li><a href="#s5">5. สร้างอาคารและชั้น</a></li>
+    <li><a href="#s6">6. วาดผัง 2D: ห้อง ผนัง ประตู โต๊ะ</a></li>
+    <li><a href="#s7">7. วางอุปกรณ์ IT และของตกแต่ง (3D)</a></li>
+    <li><a href="#s8">8. ตู้ Rack</a></li>
+    <li><a href="#s9">9. ทะเบียนทรัพย์สิน: ค้นหา กรอง นำเข้า</a></li>
+    <li><a href="#s10">10. ตรวจสถานะและการแจ้งเตือน</a></li>
+    <li><a href="#s11">11. รายงาน CSV / Excel / PDF</a></li>
+    <li><a href="#s12">12. ประวัติ ย้อนกลับ และ Audit Log</a></li>
+    <li><a href="#s13">13. ผู้ใช้และสิทธิ์</a></li>
+    <li><a href="#s14">14. สำรองและกู้คืนฐานข้อมูล</a></li>
+    <li><a href="#s15">15. ปรับระบบให้เป็นของบริษัทคุณ</a></li>
+    <li><a href="#s16">16. คำถามที่พบบ่อย</a></li>
+  </ol>
+</section>
+
+<h2 id="s1"><span class="n">1</span>ระบบนี้คืออะไร</h2>
+<p><span class="b">Stand-ALone IT Ops</span> คือระบบเว็บสำหรับทีม IT ตอบคำถามประจำวันได้จากที่เดียว:</p>
+<table>
+  <tr><th>คำถาม</th><th>ระบบตอบด้วย</th></tr>
+  <tr><td>อุปกรณ์อยู่ที่ไหน</td><td>ผังอาคารแบบ 3D / 2D ที่คุณวาดเอง ห้อง โต๊ะ และช่อง U ในตู้ Rack</td></tr>
+  <tr><td>อุปกรณ์คืออะไร</td><td>ทะเบียนทรัพย์สิน: รหัส รุ่น S/N IP ผู้ดูแล วันหมดประกัน ฯลฯ</td></tr>
+  <tr><td>ทำงานอยู่ไหม</td><td>ตรวจ ping / TCP / HTTP อัตโนมัติ สีสถานะบนผัง และแจ้งเตือนทางอีเมล Teams Discord</td></tr>
+  <tr><td>ใครแก้อะไรเมื่อไร</td><td>ประวัติทุกการเปลี่ยนแปลง ย้อนกลับได้ และ Audit Log</td></tr>
+</table>
+<h3>สิทธิ์ 4 ระดับ</h3>
+<table>
+  <tr><th>บทบาท</th><th>ทำอะไรได้</th></tr>
+  <tr><td>IT Operator</td><td>ดูทุกหน้า คอมเมนต์ รับทราบการแจ้งเตือน ส่งออกรายงาน</td></tr>
+  <tr><td>IT Support</td><td>+ เพิ่ม/แก้/ลบอุปกรณ์ วางและย้ายอุปกรณ์บนผัง</td></tr>
+  <tr><td>IT System</td><td>+ แก้ผังอาคาร ตั้งค่าการตรวจ ย้อนกลับการแก้ไข นำเข้าข้อมูล ดู Audit Log จัดการไซต์</td></tr>
+  <tr><td>Admin</td><td>+ เพิ่มอาคาร/ชั้น ผู้ใช้และสิทธิ์ ฐานข้อมูล การแจ้งเตือน</td></tr>
+</table>
+
+<h2 id="s2"><span class="n">2</span>ติดตั้งระบบ (Docker)</h2>
+<p>วิธีที่ง่ายที่สุดคือใช้ Docker บนเครื่อง Server (Linux, Windows หรือ macOS ที่ติดตั้ง Docker แล้ว)</p>
+<ol>
+  <li>ดาวน์โหลดโค้ด แล้วคัดลอกไฟล์ตั้งค่า
+<pre><code>git clone https://github.com/sosaom1-hub/Stand-ALone.git
+cd Stand-ALone
+cp .env.docker.example .env</code></pre></li>
+  <li>เปิดไฟล์ <code>.env</code> แล้วแก้ค่าที่เขียนว่า <code>CHANGE_ME</code> ทั้งหมด:
+    <code>DB_PASSWORD</code>, <code>SECRET_KEY</code> (สร้างด้วย <code>openssl rand -hex 32</code>) และ <code>ADMIN_PASSWORD</code></li>
+  <li>ใส่ชื่อระบบและชื่อบริษัทของคุณใน <code>APP_NAME</code> และ <code>COMPANY_NAME</code></li>
+  <li>เปิดระบบ
+<pre><code>docker compose up -d</code></pre></li>
+  <li>เปิดเบราว์เซอร์ไปที่ <code>http://ชื่อหรือIPของServer:8000</code></li>
+</ol>
+<div class="tip"><span class="b">ทดลองก่อนใช้จริง:</span> ตั้ง <code>LOAD_DEMO=1</code> ระบบจะสร้างอาคารตัวอย่าง 2 ชั้นพร้อมอุปกรณ์ให้ลองเล่น
+เมื่อจะใช้จริงให้ลบอาคารตัวอย่าง หรือติดตั้งใหม่ด้วย <code>LOAD_DEMO=0</code></div>
+<div class="warn"><span class="b">ใช้งานจริงในองค์กร:</span> ควรเปิดผ่าน HTTPS (เช่น Caddy หรือ nginx ด้านหน้า) แล้วตั้ง <code>COOKIE_SECURE=true</code>
+และเปิดยืนยัน 2 ขั้นให้ทุกบัญชี</div>
+<h3>ระบบประกอบด้วย 3 ส่วน</h3>
+<table>
+  <tr><th>Container</th><th>หน้าที่</th></tr>
+  <tr><td>db</td><td>ฐานข้อมูล PostgreSQL 16</td></tr>
+  <tr><td>app</td><td>หน้าเว็บและ API</td></tr>
+  <tr><td>monitor</td><td>ตรวจสถานะอุปกรณ์ ส่งแจ้งเตือน และสำรองฐานข้อมูลทุกคืน</td></tr>
+</table>
+
+<h2 id="s3"><span class="n">3</span>เข้าสู่ระบบและยืนยัน 2 ขั้น</h2>
+<img class="shot" src="../images/login.png" alt="">
+<div class="cap">หน้าเข้าสู่ระบบ แสดงชื่อระบบและชื่อบริษัทตามที่ตั้งไว้</div>
+<ol>
+  <li>เข้าครั้งแรกด้วยชื่อผู้ใช้ <code>admin</code> และรหัสผ่านจาก <code>ADMIN_PASSWORD</code></li>
+  <li>ระบบจะให้ตั้งรหัสผ่านใหม่ (อย่างน้อย 12 ตัวอักษร)</li>
+</ol>
+<h3>เปิดยืนยัน 2 ขั้น (Microsoft Authenticator)</h3>
+<ol>
+  <li>กดรูปบัญชีมุมขวาบน → <span class="b">ความปลอดภัยบัญชี</span></li>
+  <li>ติดตั้งแอป Microsoft Authenticator (หรือแอป TOTP อื่น) บนมือถือ แล้วสแกน QR ที่ระบบแสดง</li>
+  <li>พิมพ์รหัส 6 หลักจากแอปเพื่อยืนยัน</li>
+  <li><span class="b">เก็บรหัสสำรอง</span> ที่ระบบให้ดาวน์โหลดไว้ในที่ปลอดภัย ใช้เมื่อมือถือหาย (ใช้ได้รหัสละครั้ง)</li>
+</ol>
+<div class="tip">เครื่องที่ใช้ประจำเลือก "จำเครื่องนี้" ได้ จะไม่ต้องใส่รหัส 6 หลักทุกครั้ง · ถ้า Admin ทำมือถือหาย
+ผู้ดูแล Server ล้าง 2FA ได้ด้วยคำสั่ง <code>docker compose exec app python -m app.seed reset-mfa --username admin</code></div>
+
+<h2 id="s4"><span class="n">4</span>รู้จักหน้าจอ</h2>
+<img class="shot" src="../images/dashboard.png" alt="">
+<div class="cap">หน้าแรก: ตัวเลขสรุป กราฟตามประเภทและชั้น แจ้งเตือนและการเปลี่ยนแปลงล่าสุด</div>
+<table>
+  <tr><th>ส่วน</th><th>ใช้ทำอะไร</th></tr>
+  <tr><td>เมนูด้านซ้าย</td><td>หน้าแรก · ผังอาคาร (3D/2D) · ทะเบียนทรัพย์สิน · ไซต์งาน · รายงาน · ประวัติการเปลี่ยนแปลง · Audit Log · ผู้ใช้และสิทธิ์ · ฐานข้อมูล</td></tr>
+  <tr><td>แถบบน</td><td>เลือกอาคาร/ชั้น · ค้นหา (กด <kbd>⌘K</kbd> หรือ <kbd>Ctrl+K</kbd>) · กระดิ่งแจ้งเตือน · ผู้ใช้ที่ออนไลน์ · สลับโหมดสว่าง/มืด · บัญชีของฉัน</td></tr>
+  <tr><td>แถบข้างผังชั้น</td><td>แท็บ ภาพรวม · อุปกรณ์ · ตู้ Rack · แจ้งเตือน · ข้อมูล ของชั้นที่เปิดอยู่</td></tr>
+  <tr><td>แผงรายละเอียด</td><td>คลิกอุปกรณ์ใดก็ได้ จะเปิดแท็บ ภาพรวม · ทรัพย์สิน · การตรวจ · การเชื่อมต่อ · คอมเมนต์ · ประวัติ</td></tr>
+</table>
+<h3>ควบคุมมุมมอง 3D</h3>
+<p>ลากซ้ายเพื่อหมุน · ลากขวาหรือ <kbd>Shift</kbd>+ลากเพื่อเลื่อน · ล้อเมาส์ซูม · ดับเบิลคลิกเพื่อโฟกัส ·
+<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> เลื่อน · <kbd>Q</kbd><kbd>E</kbd> หมุน · <kbd>F</kbd> รีเซ็ตมุมมอง</p>
+
+<h2 id="s5"><span class="n">5</span>สร้างอาคารและชั้น</h2>
+<p>ต้องเป็น <span class="b">Admin</span></p>
+<ol>
+  <li>ไปที่ <span class="b">ผังอาคาร (3D/2D)</span> แล้วกดปุ่ม <span class="b">+ (เพิ่มชั้น)</span> ที่แถบเลือกชั้นด้านขวา</li>
+  <li>ถ้ายังไม่มีอาคารเลย ฟอร์มจะชื่อว่า <span class="b">"สร้างอาคารและชั้นแรก"</span> ให้ใส่ชื่ออาคารและรหัสอาคาร (ไม่มีช่องว่าง เช่น <code>HQ</code>)</li>
+  <li>ใส่เลขชั้น ชื่อชั้น ความกว้าง ความลึก และความสูงจากพื้นถึงเพดาน (เมตร) แล้วกด <span class="b">เพิ่มชั้น</span></li>
+  <li>ระบบเปิดชั้นใหม่ให้ทันที ขนาดแก้ทีหลังได้</li>
+</ol>
+<div class="tip">มีหลายสาขา? เพิ่ม <span class="b">ไซต์งาน</span> ก่อน (เมนูไซต์งาน) แล้วเลือกไซต์ที่แถบเลือกอาคารด้านบน</div>
+
+<h2 id="s6"><span class="n">6</span>วาดผัง 2D: ห้อง ผนัง ประตู โต๊ะ</h2>
+<img class="shot" src="../images/plan-2d-edit.png" alt="">
+<div class="cap">โหมดแก้ผัง 2D พร้อมเครื่องมือวาด</div>
+<ol>
+  <li>เปิดชั้นที่ต้องการ กด <span class="b">2D</span> แล้วกด <span class="b">แก้ผัง</span> (สิทธิ์ IT System ขึ้นไป)</li>
+  <li>เลือกเครื่องมือ: <span class="b">ห้อง · ผนัง · ฉากกั้น · ผนังกระจก · ประตู · ช่องทางเข้า · หน้าต่าง · โต๊ะ · ตู้/ชั้นวาง · เสา · ป้ายข้อความ</span></li>
+  <li><span class="b">ห้อง:</span> คลิกทีละมุมรอบห้อง คลิกจุดแรกเพื่อปิดห้อง แล้วตั้งชื่อและประเภทห้อง (สำนักงาน ห้องประชุม ห้อง Server ห้องไฟฟ้า ห้องเก็บของ ทางเดิน)</li>
+  <li><span class="b">ปรับรูปห้อง:</span> เลือกห้องแล้วลากจุดมุม ดับเบิลคลิกที่ขอบเพื่อเพิ่มมุม ลากชื่อห้องเพื่อย้ายป้าย</li>
+  <li>ทุกอย่างบันทึกทันที · <kbd>Ctrl+Z</kbd> เลิกทำ · <kbd>Delete</kbd> ลบ · กด <span class="b">เสร็จสิ้น</span> เมื่อพอใจ</li>
+</ol>
+<h3>วาดทับแบบแปลนจริง</h3>
+<p>ในโหมดแก้ผัง ส่วน <span class="b">ภาพแบบแปลนพื้นหลัง</span> อัปโหลดไฟล์ PNG/JPEG (ไม่เกิน 15 MB) แล้วปรับขนาดและตำแหน่งให้ตรง
+จากนั้นวาดห้องทับได้เลย ความโปร่งของภาพปรับได้</p>
+
+<h2 id="s7"><span class="n">7</span>วางอุปกรณ์ IT และของตกแต่ง (3D)</h2>
+<img class="shot" src="../images/decor-catalog.png" alt="">
+<div class="cap">โหมดจัดวาง: แผงอุปกรณ์ (ซ้าย) และแคตตาล็อกของแต่ง (ขวา)</div>
+<ol>
+  <li>ในมุมมอง 3D กด <span class="b">โหมดจัดวาง</span></li>
+  <li>แผง <span class="b">อุปกรณ์</span>: แท็บ "ยังไม่ได้วาง" คืออุปกรณ์ที่มีในทะเบียนแต่ยังไม่อยู่บนผัง คลิกเพื่อวางกลางชั้นหรือลากไปวาง ·
+      แท็บ "เพิ่มใหม่" เลือกประเภท (PC, Notebook, Switch, Router, Firewall, AP, กล้อง, เครื่องพิมพ์, UPS, Server, ตู้ Rack ฯลฯ) แล้ววางได้ทันที</li>
+  <li>แผง <span class="b">ของแต่ง</span>: ค้นหาหรือเลือกหมวด (ต้นไม้ ตู้/ชั้นวาง โต๊ะ ที่นั่ง ฯลฯ) คลิกเพื่อวาง เหมือนเกมจัดบ้าน</li>
+  <li>ลากเพื่อย้าย · <kbd>R</kbd> หมุน 90° · <kbd>Ctrl+D</kbd> ทำซ้ำ · <kbd>Delete</kbd> เอาออกจากผัง · <kbd>Ctrl+Z</kbd> เลิกทำ</li>
+  <li>อุปกรณ์วางบนพื้น บนโต๊ะ ติดผนัง หรือติดเพดานได้ · ย้ายไปชั้นอื่นได้จากแผงรายละเอียด (ย้ายไปชั้นนี้)</li>
+</ol>
+<div class="tip">ปุ่ม <span class="b">ซ่อนของแต่ง</span> ช่วยให้เห็นเฉพาะอุปกรณ์ IT · ปุ่ม <span class="b">ป้ายชื่อ</span> เปิด/ปิดชื่อบนผัง</div>
+
+<h2 id="s8"><span class="n">8</span>ตู้ Rack</h2>
+<img class="shot" src="../images/rack.png" alt="">
+<div class="cap">ตู้ Rack 42U: ลำดับอุปกรณ์จากบนลงล่าง และช่องว่าง</div>
+<ol>
+  <li>วางตู้ Rack บนผังจากแผงอุปกรณ์ (ประเภท "ตู้ Rack" หรือ "ตู้ย่อย / แรคจิ๋ว") แล้วกำหนดจำนวน U</li>
+  <li>คลิกตู้ แผงรายละเอียดแสดง <span class="b">ใช้ x/42 U · ว่าง y U</span> และ <span class="b">ลำดับอุปกรณ์ (บน → ล่าง)</span> พร้อมช่องว่าง</li>
+  <li>ใส่อุปกรณ์ในตู้: เลือกช่องว่างแล้วเพิ่มอุปกรณ์ หรือย้ายอุปกรณ์ที่มีอยู่เข้าตู้ ระบบกันไม่ให้ซ้อนช่อง U</li>
+  <li>ลูกศรขึ้น/ลง ย้ายตำแหน่งในตู้ · ตั้งป้าย 2 บรรทัดเหนือตู้ได้ (เช่น "Main Server Rack")</li>
+  <li>ปุ่ม <span class="b">ทัวร์อัตโนมัติ</span> พาชมทีละตู้ทุก 4.5 วินาที เหมาะกับจอในห้อง NOC</li>
+</ol>
+
+<h2 id="s9"><span class="n">9</span>ทะเบียนทรัพย์สิน: ค้นหา กรอง นำเข้า</h2>
+<img class="shot" src="../images/assets.png" alt="">
+<div class="cap">ทะเบียนทรัพย์สิน: ตาราง ตัวกรอง และเลือกคอลัมน์</div>
+<ul>
+  <li><span class="b">ค้นหา:</span> ชื่อ รหัส S/N IP hostname (พิมพ์ต้น IP เช่น <code>192.168.1</code> ได้)</li>
+  <li><span class="b">กรองหลายเงื่อนไขพร้อมกัน:</span> ประเภท สถานะการทำงาน สถานะการใช้งาน ชั้น ไซต์ ประกันหมดในช่วงวันที่ เป็น/ไม่เป็นทรัพย์สิน</li>
+  <li><span class="b">เลือกคอลัมน์</span> ที่ต้องการเห็น ระบบจำไว้ให้แต่ละผู้ใช้ · บนมือถือแสดงเป็นการ์ด</li>
+  <li><span class="b">แก้หลายรายการพร้อมกัน</span> และ <span class="b">พิมพ์ป้าย QR</span> (สแกนด้วยกล้องมือถือเพื่อเปิดอุปกรณ์นั้น)</li>
+  <li>ข้อมูลที่เก็บ: รหัสทรัพย์สิน ชื่อ ประเภท ผู้ผลิต รุ่น S/N Service Tag hostname IP MAC OS/Firmware หน่วยงาน ผู้ดูแล วันที่ซื้อ ราคา ใบกำกับภาษี วันหมดประกัน หมายเหตุ</li>
+</ul>
+<h3>หน่วยงาน</h3>
+<p>หน้า <span class="b">ไซต์งาน</span> → ปุ่ม <span class="b">หน่วยงาน</span> (สิทธิ์ IT System ขึ้นไป): เพิ่ม เปลี่ยนชื่อ หรือลบหน่วยงานที่อุปกรณ์สังกัด
+ใช้ในฟอร์มอุปกรณ์ ตัวกรอง และรายงาน · หน่วยงานที่ยังมีอุปกรณ์อยู่จะลบไม่ได้</p>
+<h3>นำเข้าจาก Excel</h3>
+<ol>
+  <li>ทะเบียนทรัพย์สิน → <span class="b">นำเข้าข้อมูล</span> (สิทธิ์ IT System ขึ้นไป)</li>
+  <li>อัปโหลดไฟล์ .xlsx ระบบ <span class="b">ตรวจก่อน ยังไม่บันทึก</span> แสดงว่าแถวไหนเพิ่มใหม่ ซ้ำ หรือต้องแก้</li>
+  <li>เลือกรายการที่จะนำเข้า แล้วยืนยัน ระบบสำรองฐานข้อมูลให้ก่อนบันทึกเสมอ</li>
+</ol>
+
+<h2 id="s10"><span class="n">10</span>ตรวจสถานะและการแจ้งเตือน</h2>
+<ol>
+  <li>เปิดอุปกรณ์ → แท็บ <span class="b">การตรวจ</span> → เพิ่มการตรวจ: <span class="b">ping</span>, <span class="b">TCP</span> (เช่น port 443) หรือ <span class="b">HTTP</span> (URL) และรอบการตรวจ (ไม่ถี่กว่า 30 วินาที)</li>
+  <li>สถานะแสดงเป็นสีบนผังและในตาราง: ปกติ · เฝ้าระวัง · ขัดข้อง · ปิดปรับปรุง · ไม่มีข้อมูล</li>
+  <li>แท็บเดียวกันแสดงกราฟ uptime และ latency และตั้ง <span class="b">ช่วงปิดปรับปรุง</span> เพื่อไม่ให้แจ้งเตือนระหว่างซ่อม</li>
+  <li>เมื่ออุปกรณ์ขัดข้อง ระบบเปิด <span class="b">แจ้งเตือน</span> (กระดิ่งมุมขวาบน) ผู้ใช้กด "รับทราบ" หรือปิดได้</li>
+</ol>
+<h3>ส่งแจ้งเตือนออกนอกระบบ (Admin)</h3>
+<p>กระดิ่ง/แท็บแจ้งเตือน → ส่วนตั้งค่าการแจ้งเตือน: เปิด/ปิด ผู้ส่ง ผู้รับ แจ้งเฉพาะขัดข้องหรือรวมเฝ้าระวัง แจ้งเมื่อกลับมาปกติ ·
+เชื่อม <span class="b">Microsoft Teams</span> (Workflow URL) และ <span class="b">Discord</span> (Webhook) · กด "ส่งทดสอบ" เพื่อลอง ·
+ไซต์แต่ละแห่งกำหนดผู้รับของตัวเองได้</p>
+<div class="tip">อีเมลต้องตั้งค่า <code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code> ในไฟล์ <code>.env</code> ก่อน</div>
+
+<h2 id="s11"><span class="n">11</span>รายงาน CSV / Excel / PDF</h2>
+<img class="shot" src="../images/reports.png" alt="">
+<div class="cap">หน้ารายงาน: เลือกแบบรายงานและรูปแบบไฟล์</div>
+<p>เมนู <span class="b">รายงาน</span> → <span class="b">ส่งออกรายงาน</span> เลือกได้แก่ ทะเบียนทรัพย์สิน · สรุปตามชั้นและห้อง · สรุปตามประเภทและสถานะ ·
+ประกันใกล้หมด · อุปกรณ์ที่ไม่เป็นทรัพย์สิน · ประวัติการเปลี่ยนแปลง · แจ้งเตือน แล้วกด CSV, Excel หรือ PDF</p>
+<ul>
+  <li>Excel และ PDF มีหัวรายงานชื่อบริษัท ผู้ออก และวันเวลา · PDF เป็น A4 (แนวนอนเมื่อมีหลายคอลัมน์)</li>
+  <li>ครั้งละไม่เกิน 5,000 แถว · Admin ส่งออก <span class="b">ฐานข้อมูลทั้งหมด</span> เป็น Excel หลายแผ่นงานได้</li>
+  <li>ทุกการส่งออกถูกบันทึกใน Audit Log</li>
+</ul>
+
+<h2 id="s12"><span class="n">12</span>ประวัติ ย้อนกลับ และ Audit Log</h2>
+<img class="shot" src="../images/history.png" alt="">
+<div class="cap">ประวัติการเปลี่ยนแปลง: ใคร แก้อะไร ค่าก่อน → หลัง</div>
+<ul>
+  <li><span class="b">ประวัติการเปลี่ยนแปลง</span> เก็บทุกการแก้อุปกรณ์ ตำแหน่ง ห้อง ผนัง ชั้น การตรวจ และสายเชื่อมต่อ</li>
+  <li><span class="b">ย้อนกลับ (Rollback):</span> เปิดรายการที่ต้องการ แล้วกด "ย้อนรายการนี้" (สิทธิ์ IT System ขึ้นไป) ระบบบันทึกการย้อนเป็นรายการใหม่ จึงย้อนกลับซ้ำได้</li>
+  <li>แผงรายละเอียดของอุปกรณ์มีแท็บ <span class="b">ประวัติ</span> เฉพาะของชิ้นนั้น</li>
+  <li><span class="b">Audit Log</span> รวมทุกโมดูล: เข้า/ออกระบบ การตั้งค่า การส่งออก การสำรองข้อมูล กรองตามวันที่ ผู้ใช้ โมดูล และส่งออก Excel ได้</li>
+  <li>การลบอุปกรณ์เป็นการลบแบบกู้คืนได้ Admin นำกลับมาได้</li>
+</ul>
+
+<h2 id="s13"><span class="n">13</span>ผู้ใช้และสิทธิ์</h2>
+<ol>
+  <li>เมนู <span class="b">ผู้ใช้และสิทธิ์</span> (Admin) → เพิ่มผู้ใช้ ใส่ชื่อผู้ใช้ ชื่อที่แสดง บทบาท</li>
+  <li>ระบบสร้างรหัสผ่านชั่วคราวให้ ผู้ใช้ต้องเปลี่ยนเมื่อเข้าครั้งแรก</li>
+  <li>จำกัดผู้ใช้ให้เห็นเฉพาะไซต์ที่ดูแลได้ (ไม่เลือก = ทุกไซต์)</li>
+  <li>รีเซ็ตรหัสผ่าน ล้าง 2FA ปิดใช้งานบัญชี ได้จากหน้าเดียวกัน</li>
+</ol>
+<div class="tip">ต้องการบังคับ 2FA ทุกบัญชี: ตั้ง <code>MFA_REQUIRED=true</code> ใน <code>.env</code> (ตั้ง 2FA ให้ Admin เองก่อน)</div>
+
+<h2 id="s14"><span class="n">14</span>สำรองและกู้คืนฐานข้อมูล</h2>
+<ul>
+  <li>ระบบสำรองฐานข้อมูลอัตโนมัติ <span class="b">ทุกคืน 01:00</span> และตรวจไฟล์สำรองล่าสุดทุกวันอาทิตย์ ถ้าล้มเหลวจะแจ้งเตือน</li>
+  <li>เมนู <span class="b">ฐานข้อมูล</span> (Admin): ตรวจฐานข้อมูล · Backup ตอนนี้ · ปักหมุดไฟล์ที่ต้องการเก็บไว้ · ตรวจไฟล์สำรอง · กู้คืน</li>
+  <li>การกู้คืนต้องพิมพ์ชื่อไฟล์และรหัสผ่าน Admin เพื่อยืนยัน ระหว่างกู้คืนระบบหยุดรับการแก้ไขชั่วคราว ฐานข้อมูลเดิมถูกเก็บไว้ 7 วัน</li>
+  <li>ไฟล์สำรองเก็บใน volume <code>data</code> (โฟลเดอร์ <code>/data/backups</code>) ควรคัดลอกไปเก็บนอกเครื่อง Server ด้วย</li>
+</ul>
+
+<h2 id="s15"><span class="n">15</span>ปรับระบบให้เป็นของบริษัทคุณ</h2>
+<table>
+  <tr><th>ต้องการเปลี่ยน</th><th>ทำที่</th></tr>
+  <tr><td>ชื่อระบบ</td><td><code>APP_NAME</code> ใน <code>.env</code> (หน้าเข้าสู่ระบบ หัวเว็บ อีเมล รายงาน ชื่อในแอป Authenticator)</td></tr>
+  <tr><td>ชื่อบริษัท</td><td><code>COMPANY_NAME</code> (หัวรายงาน ป้าย QR บรรทัดใต้ชื่อระบบ)</td></tr>
+  <tr><td>เขตเวลา</td><td><code>TIMEZONE</code> เช่น <code>Asia/Bangkok</code></td></tr>
+  <tr><td>โลโก้</td><td>แทนไฟล์ <code>frontend/src/assets/logo.svg</code> (กรอบ 320×169) แล้ว <code>docker compose build</code></td></tr>
+  <tr><td>สีหลัก</td><td><code>--accent</code> ใน <code>frontend/src/styles/tokens.css</code></td></tr>
+  <tr><td>เข้าระบบด้วยบัญชี Microsoft</td><td><code>OIDC_ENABLED=true</code> และค่า <code>OIDC_*</code> จาก App registration ใน Entra ID</td></tr>
+</table>
+<p>เปลี่ยน <code>.env</code> แล้วสั่ง <code>docker compose up -d</code> อีกครั้งเพื่อให้ค่าใหม่มีผล</p>
+
+<h2 id="s16"><span class="n">16</span>คำถามที่พบบ่อย</h2>
+<h3>ลืมรหัสผ่าน Admin</h3>
+<pre><code>docker compose exec app python -m app.seed reset-password --username admin</code></pre>
+<h3>ping ไม่ทำงานใน Docker</h3>
+<p>ตรวจว่า container <code>monitor</code> ทำงาน (<code>docker compose ps</code>) และ Server มองเห็นเครือข่ายของอุปกรณ์ · ไฟล์ compose ตั้งค่าให้ ping ได้โดยไม่ต้องเป็น root แล้ว</p>
+<h3>อัปเดตเป็นเวอร์ชันใหม่</h3>
+<pre><code>git pull
+docker compose up -d --build</code></pre>
+<p>ระบบปรับฐานข้อมูลให้เองตอนเปิด (ควร Backup ก่อนทุกครั้ง)</p>
+<h3>ต้องการความสามารถเพิ่ม</h3>
+<p>รุ่น Community นำไปพัฒนาต่อได้ตามสัญญาอนุญาต Apache-2.0 · ต้องการรุ่น Pro (Agent เก็บข้อมูลเครื่องอัตโนมัติ, Software/License, MA,
+งานซ่อม, พนักงานเข้า-ออก, Zabbix/Grafana ฯลฯ) เปิด Issue หัวข้อ "Pro edition" ที่ GitHub</p>
+
+</body>
+</html>

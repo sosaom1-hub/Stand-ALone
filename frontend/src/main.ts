@@ -1,0 +1,24 @@
+import "@fontsource/ibm-plex-sans-thai/400.css";
+import "@fontsource/ibm-plex-sans-thai/500.css";
+import "@fontsource/ibm-plex-sans-thai/600.css";
+import "@fontsource/ibm-plex-sans-thai/700.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "./styles/tokens.css";
+import "./styles.css";
+import "./styles/base.css";
+import "./styles/kit.css";
+import "./styles/presence.css";
+import "./styles/history.css";
+import "./styles/database.css";
+import "./styles/decor.css";
+import "./styles/search.css";
+import "./styles/floor-tabs.css";
+import "./styles/reports.css";
+import "./styles/import.css";
+import "./styles/nav.css";
+import "./styles/login.css";
+import { start } from "./app";
+
+const root = document.getElementById("app");
+if (root) void start(root);
